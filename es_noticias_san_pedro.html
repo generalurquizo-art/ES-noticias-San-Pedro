@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ES Noticias San Pedro</title>
+  <meta name="description" content="ES Noticias San Pedro — Noticias locales, política, deportes, opinión y sociales." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep blue */
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent1:#ff6b6b; /* coral */
+      --accent2:#4f46e5; /* indigo */
+      --accent3:#06b6d4; /* cyan */
+      --maxw:1100px;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Inter',system-ui,Segoe UI,Arial; margin:0; background: linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%); color:#0b1220}
+    .container{max-width:var(--maxw); margin:28px auto; padding:0 16px}
+
+    /* Header */
+    header{display:flex;align-items:center;gap:18px; justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:white;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 6px 18px rgba(79,70,229,.12)}
+    h1{font-size:20px;margin:0}
+    p.tag{margin:0;font-size:13px;color:var(--muted)}
+
+    nav ul{display:flex;gap:12px;list-style:none;padding:0;margin:0}
+    nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:inherit;font-weight:600}
+    nav a:hover{background:rgba(79,70,229,.06)}
+
+    /* Hero */
+    .hero{margin-top:18px;display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .hero-card{background:linear-gradient(180deg,white, #fbfbff);padding:22px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,.06)}
+    .hero-card h2{margin:0 0 8px 0}
+    .hero-meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+
+    /* grid of sections */
+    .sections{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:18px}
+    .main{display:grid;gap:14px}
+
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+    .card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(8,16,30,.04);border:1px solid rgba(11,18,32,.04)}
+    .card h3{margin:0 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .card .read{margin-top:8px;display:inline-block;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:700;background:linear-gradient(90deg,var(--accent2),var(--accent3));color:white}
+
+    /* sidebar */
+    aside .widget{background:linear-gradient(180deg,#fff,#fcfeff);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(9,20,46,.04)}
+    .tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+    .tag-cloud button{border:0;padding:8px 10px;border-radius:999px;background:rgba(79,70,229,.08);font-weight:700}
+
+    /* footer */
+    footer{margin:26px 0 60px 0;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr} .sections{grid-template-columns:1fr}}
+    @media (max-width:520px){.logo{width:44px;height:44px} .hero-card{padding:16px}}
+
+    /* topbar for quick filters */
+    .topbar{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .search{flex:1;display:flex;gap:8px}
+    .search input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(11,18,32,.06)}
+    .btn{padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white}
+
+    /* small badges */
+    .badge{display:inline-block;padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px}
+    .badge-politica{background:rgba(255,107,107,.12);color:var(--accent1)}
+    .badge-deportes{background:rgba(6,182,212,.12);color:var(--accent3)}
+    .badge-opinion{background:rgba(79,70,229,.08);color:var(--accent2)}
+    .badge-sociales{background:rgba(34,197,94,.08);color:#16a34a}
+
+    /* small article list */
+    .list-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(11,18,32,.03)}
+    .thumb{width:84px;height:60px;border-radius:8px;background:#eee;flex-shrink:0}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">ES</div>
+        <div>
+          <h1>ES Noticias San Pedro</h1>
+          <p class="tag">Noticias locales • Política • Deportes • Opinión • Sociales</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#politica">Política</a></li>
+          <li><a href="#deportes">Deportes</a></li>
+          <li><a href="#opinion">Opinión</a></li>
+          <li><a href="#sociales">Sociales</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="topbar">
+      <div class="search">
+        <input id="q" placeholder="Buscar en ES Noticias San Pedro..." />
+        <button class="btn btn-primary" onclick="doSearch()">Buscar</button>
+      </div>
+      <button class="btn" onclick="toggleTheme()">Cambiar colores</button>
+    </div>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Portada — Informa y conecta con tu comunidad</h2>
+        <p class="hero-meta">Última actualización: <strong id="now"></strong> · San Pedro, Coahuila</p>
+
+        <p style="margin-top:12px">Bienvenido a <strong>ES Noticias San Pedro</strong>. Aquí publicamos las noticias locales más importantes, reportes de política, resultados deportivos y notas sociales. Usa el buscador o explora las secciones.</p>
+
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <a class="read" href="#noticias">Ver noticias</a>
+          <a class="read" style="background:linear-gradient(90deg,var(--accent3),var(--accent1))" href="#contacto">Envíanos tu nota</a>
+        </div>
+      </div>
+
+      <aside>
+        <div class="widget">
+          <h3>Lo más leído</h3>
+          <div style="margin-top:10px">
+            <div class="list-item">
+              <div class="thumb"></div>
+              <div>
+                <strong>Alcaldía anuncia nuevo programa de pavimentación</strong>
+                <div style="color:var(--muted);font-size:13px">Política • 2 horas</div>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="thumb"></div>
+              <div>
+                <strong>Club local gana torneo regional</strong>
+                <div style="color:var(--muted);font-size:13px">Deportes • Ayer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="widget">
+          <h3>Etiquetas</h3>
+          <div class="tag-cloud" style="margin-top:10px">
+            <button>San Pedro</button>
+            <button>Obras</button>
+            <button>Salud</button>
+            <button>Educación</button>
+            <button>Fútbol</button>
+            <button>Opinión</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sections">
+      <main class="main">
+
+        <!-- Noticias -->
+        <section id="noticias">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2>Noticias Locales</h2>
+            <span style="color:var(--muted)">Últimas 8</span>
+          </div>
+          <div class="cards" id="news-grid" style="margin-top:12px">
+            <!-- cards injected by JS -->
+          </div>
+        </section>
+
+        <!-- Politica -->
+        <section id="politica" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2>Política</h2>
+            <span class="badge badge-politica">En vivo</span>
+          </div>
+          <div class="cards" id="politica-grid" style="margin-top:12px"></div>
+        </section>
+
+        <!-- Deportes -->
+        <section id="deportes" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2>Deportes</h2>
+            <span class="badge badge-deportes">Resultados</span>
+          </div>
+          <div class="cards" id="deportes-grid" style="margin-top:12px"></div>
+        </section>
+
+        <!-- Opinion -->
+        <section id="opinion" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2>Opinión</h2>
+            <span class="badge badge-opinion">Columna</span>
+          </div>
+          <div class="cards" id="opinion-grid" style="margin-top:12px"></div>
+        </section>
+
+        <!-- Sociales -->
+        <section id="sociales" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2>Sociales</h2>
+            <span class="badge badge-sociales">Eventos</span>
+          </div>
+          <div class="cards" id="sociales-grid" style="margin-top:12px"></div>
+        </section>
+
+      </main>
+
+      <aside>
+        <div class="widget">
+          <h3>Contacto</h3>
+          <p style="color:var(--muted)">¿Tienes una noticia? Envíala aquí:</p>
+          <form id="contacto" onsubmit="submitContact(event)">
+            <input name="nombre" placeholder="Nombre" style="width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid rgba(11,18,32,.06)" required>
+            <input name="email" type="email" placeholder="Correo" style="width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid rgba(11,18,32,.06)" required>
+            <textarea name="nota" placeholder="Tu nota o tip" style="width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid rgba(11,18,32,.06)" rows="4" required></textarea>
+            <button class="btn btn-primary" style="width:100%;margin-top:10px">Enviar</button>
+            <p id="contact-msg" style="font-size:13px;color:var(--muted);margin-top:8px"></p>
+          </form>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="widget">
+          <h3>Boletín</h3>
+          <p style="color:var(--muted)">Suscríbete para recibir las noticias más importantes.</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input id="mail" placeholder="tu@correo.com" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(11,18,32,.06)" />
+            <button class="btn btn-primary" onclick="subscribe()">Suscribir</button>
+          </div>
+          <p id="sub-msg" style="margin-top:8px;color:var(--muted);font-size:13px"></p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> ES Noticias San Pedro — Hecho con ❤️ para la comunidad.</p>
+    </footer>
+  </div>
+
+  <script>
+    // sample data: replace with real posts or fetch from CMS
+    const posts = [
+      {id:1,title:'Alcaldía anuncia nuevo programa de pavimentación',excerpt:'El programa cubrirá principales avenidas y colonias vulnerables. Detalles del presupuesto y calendario.',section:'politica',time:'2 horas',img:''},
+      {id:2,title:'Equipo de la ciudad se corona en torneo regional',excerpt:'Gran partido final con marcador 2-1. Afición celebra en la plaza principal.',section:'deportes',time:'Ayer',img:''},
+      {id:3,title:'Propuesta de iniciativa local genera debate',excerpt:'Regidores discuten la propuesta que impactaría los servicios públicos.',section:'politica',time:'3 días',img:''},
+      {id:4,title:'Festival cultural atrae visitantes de la región',excerpt:'Música, danza y gastronomía en el centro histórico este fin de semana.',section:'sociales',time:'Hoy',img:''},
+      {id:5,title:'Columna: Por qué la participación ciudadana importa',excerpt:'Reflexión sobre la importancia del voto y la vigilancia social.',section:'opinion',time:'Hoy',img:''},
+      {id:6,title:'Nueva clínica abre sus puertas en San Pedro',excerpt:'Servicios integrales de salud para la población; horarios y especialidades.',section:'noticias',time:'4 horas',img:''},
+      {id:7,title:'Juvenil local firmó con equipo estatal',excerpt:'Un talento nacido en la ciudad da el salto a la liga profesional.',section:'deportes',time:'2 días',img:''},
+      {id:8,title:'Vecinos organizan colecta para reparar la escuela',excerpt:'Iniciativa ciudadana para mejorar infraestructura educativa.',section:'noticias',time:'5 horas',img:''}
+    ];
+
+    function renderGrid(){
+      const map = {noticias:'news-grid',politica:'politica-grid',deportes:'deportes-grid',opinion:'opinion-grid',sociales:'sociales-grid'};
+      // clear
+      Object.values(map).forEach(id=>document.getElementById(id).innerHTML='');
+      posts.forEach(p=>{
+        const container = document.getElementById(map[p.section]||'news-grid');
+        const el = document.createElement('article'); el.className='card';
+        el.innerHTML = `\n          <div style=\"height:120px;border-radius:8px;background:linear-gradient(90deg, rgba(79,70,229,.08), rgba(6,182,212,.06));display:flex;align-items:center;justify-content:center;font-weight:700;color:rgba(11,18,32,.6)\">Imagen</div>\n          <h3>${p.title}</h3>\n          <p>${p.excerpt}</p>\n          <div style=\"display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px\">\n            <div style=\"color:var(--muted);font-size:13px\">${p.time}</div>\n            <a class=\"read\" href=\"#\" onclick=\"openArticle(${p.id})\">Leer</a>\n          </div>\n        `;
+        container.appendChild(el);
+      });
+    }
+
+    function openArticle(id){
+      const p = posts.find(x=>x.id===id);
+      if(!p) return alert('Artículo no encontrado');
+      alert(p.title + "\n\n" + p.excerpt + "\n\n(Contenido de ejemplo — reemplaza con tu texto completo.)");
+    }
+
+    function submitContact(e){
+      e.preventDefault();
+      const f = e.target;
+      const datos = {nombre:f.nombre.value,email:f.email.value,nota:f.nota.value};
+      // simple client-side "sent" simulation. For production: usar Formspree, Netlify Forms o backend
+      document.getElementById('contact-msg').textContent = 'Gracias ' + datos.nombre + ". Tu nota fue recibida localmente (simulado).";
+      f.reset();
+    }
+
+    function subscribe(){
+      const email = document.getElementById('mail').value;
+      if(!email.includes('@')){document.getElementById('sub-msg').textContent='Introduce un correo válido.';return}
+      document.getElementById('sub-msg').textContent = 'Gracias, ' + email + '. (Simulado)';
+      document.getElementById('mail').value='';
+    }
+
+    function doSearch(){
+      const q = document.getElementById('q').value.toLowerCase();
+      if(!q) return renderGrid();
+      // filter posts
+      const filtered = posts.filter(p=> (p.title + ' ' + p.excerpt).toLowerCase().includes(q));
+      // temporarily show results in noticias grid
+      const grid = document.getElementById('news-grid'); grid.innerHTML='';
+      if(filtered.length===0) { grid.innerHTML = '<p style="color:var(--muted)">No se encontraron resultados.</p>'; return}
+      filtered.forEach(p=>{
+        const el = document.createElement('article'); el.className='card';
+        el.innerHTML = `<h3>${p.title}</h3><p>${p.excerpt}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><div style="color:var(--muted);font-size:13px">${p.time}</div><a class="read" href="#" onclick="openArticle(${p.id})">Leer</a></div>`;
+        grid.appendChild(el);
+      })
+    }
+
+    // tiny theme toggler: rotate color accents
+    let themeState = 0;
+    function toggleTheme(){
+      themeState = (themeState+1)%3;
+      if(themeState===0){
+        document.documentElement.style.setProperty('--accent1','#ff6b6b');
+        document.documentElement.style.setProperty('--accent2','#4f46e5');
+        document.documentElement.style.setProperty('--accent3','#06b6d4');
+      } else if(themeState===1){
+        document.documentElement.style.setProperty('--accent1','#f97316');
+        document.documentElement.style.setProperty('--accent2','#f43f5e');
+        document.documentElement.style.setProperty('--accent3','#06b6d4');
+      } else {
+        document.documentElement.style.setProperty('--accent1','#06b6d4');
+        document.documentElement.style.setProperty('--accent2','#10b981');
+        document.documentElement.style.setProperty('--accent3','#4f46e5');
+      }
+    }
+
+    // helper UI
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('now').textContent = new Date().toLocaleString();
+    renderGrid();
+  </script>
+</body>
+</html>
